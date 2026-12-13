@@ -1,11 +1,12 @@
 import {useEffect, useState} from 'react';
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import {jwtDecode} from 'jwt-decode';
 import {api} from "../api.js";
 import Loading from "./Loading.jsx";
 
 
 function ProtectedRoute({children, requireProfile = true}) {
+    const location = useLocation();
     const [status, setStatus] = useState('checking');
     const [error, setError] = useState(null);
 
@@ -74,7 +75,7 @@ function ProtectedRoute({children, requireProfile = true}) {
     }
 
     if (status === 'unauthorized') {
-        return <Navigate to='/login' replace/>;
+        return <Navigate to='/login' state={{from: location}} replace/>
     }
 
     if (status === 'profile-missing') {

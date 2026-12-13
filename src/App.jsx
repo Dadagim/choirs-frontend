@@ -16,6 +16,12 @@ import ChoirConversationPage from "./pages/ChoirConversationPage.jsx";
 import AnnouncementsPage from "./pages/AnnouncementsPage.jsx";
 import AttendanceReviewPage from "./pages/AttendanceReviewPage.jsx";
 import MemberProfilePage from "./pages/MemberProfilePage.jsx";
+import AttendanceMatrixPage from "./pages/AttendanceMatrixPage.jsx";
+import QRAttendancePage from "./pages/QRAttendancePage.jsx";
+import AttendanceScanPage from "./pages/AttendanceScanPage.jsx";
+import LeaderMemberCreatePage from "./pages/LeaderMemberCreatePage.jsx";
+import AccountSettingsPage from "./pages/AccountSettingsPage.jsx";
+import AttendanceQrScannerPage from "./pages/AttendanceQrScannerPage.jsx";
 
 
 function App() {
@@ -56,6 +62,42 @@ function App() {
                                    element={
                                        <ProtectedRoutes>
                                            <AttendancePage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/choirs/:id/attendance/qr'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <QRAttendancePage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/attendance/scan/:token'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <AttendanceScanPage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/attendance/scan'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <AttendanceQrScannerPage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/account'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <AccountSettingsPage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/choirs/:id/members/new'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <LeaderMemberCreatePage/>
+                                       </ProtectedRoutes>
+                                   }/>
+                            <Route path='/choirs/:id/attendance/history'
+                                   element={
+                                       <ProtectedRoutes>
+                                           <AttendanceMatrixPage/>
                                        </ProtectedRoutes>
                                    }/>
                             <Route path='/choirs/:id/attendance/review/:date'

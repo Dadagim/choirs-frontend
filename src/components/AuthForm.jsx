@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import {FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail, FiMusic, FiUser, FiUsers} from "react-icons/fi";
 import {api} from "../api.js";
 import churchLogo from "../assets/logo.jpg";
@@ -41,6 +41,7 @@ function AuthForm() {
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
     const navigate = useNavigate();
+    const location = useLocation();
 
     function changeMethod() {
         setIsRegister((current) => !current);
@@ -73,7 +74,7 @@ function AuthForm() {
 
                 localStorage.setItem("access", response.data.access);
                 localStorage.setItem("refresh", response.data.refresh);
-                navigate("/");
+                navigate(location.state?.from?.pathname || "/");
             }
         } catch (error) {
             setErrorMessage(getErrorMessage(error));

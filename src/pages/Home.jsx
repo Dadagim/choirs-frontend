@@ -50,27 +50,23 @@ function Home() {
     }
 
     return (
-        <div className="row-span-6 flex flex-col h-full w-full items-center">
-
-            <Card className=''>
-                <div className={'text-left'}>
-                    <h1 className=''>Choir Management system</h1>
-                    <p>Manage every thing from one place</p>
+        <main className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-7xl flex-col px-4 py-6 sm:px-6 sm:py-10">
+            <Card>
+                <div className="mb-6">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+                        Your community
+                    </span>
+                    <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">Choir management</h1>
+                    <p className="mt-2 text-slate-600">Connect with your choir and manage its activities.</p>
                 </div>
 
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3'>
-                    
-                    {
-                        choirs && choirs.length > 0 ? choirs.map(choir => {
-
-                            return <ChoirCard key={choir.id} choir={choir}/>
-                        }) : <EmptyState/>
-                    }
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {choirs.length > 0
+                        ? choirs.map((choir) => <ChoirCard key={choir.id} choir={choir}/>)
+                        : <div className="sm:col-span-2 lg:col-span-3"><EmptyState/></div>}
                 </div>
-
             </Card>
-
-        </div>
+        </main>
     )
 }
 

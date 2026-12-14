@@ -1,4 +1,3 @@
-import {useEffect, useState} from 'react';
 import {Link, useLocation, useNavigate} from 'react-router-dom'
 import {FiMenu, FiX} from 'react-icons/fi';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -7,11 +6,6 @@ import ThemeToggle from './ThemeToggle.jsx';
 function NavBar() {
     const navigate = useNavigate();
     const {pathname} = useLocation();
-    const [menuOpen, setMenuOpen] = useState(false);
-
-    useEffect(() => {
-        setMenuOpen(false);
-    }, [pathname]);
 
     if (pathname === '/login') {
         return null;
@@ -37,14 +31,7 @@ function NavBar() {
                 </Link>
 
                 <div className="flex shrink-0 items-center gap-2">
-                    <button className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden"
-                            type="button" aria-controls="primary-navigation"
-                            aria-expanded={menuOpen}
-                            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                            onClick={() => setMenuOpen((open) => !open)}>
-                        {menuOpen ? <FiX aria-hidden="true"/> : <FiMenu aria-hidden="true"/>}
-                    </button>
-                    <div className="hidden items-center gap-3 md:flex">
+                    <div className="hidden items-center gap-3 lg:flex">
                         <nav className="flex items-center gap-1" aria-label="Main navigation">
                             <Link to="/" className="link ml-0">Home</Link>
                             <Link to="/announcements" className="link ml-0">Announcements</Link>
@@ -54,19 +41,25 @@ function NavBar() {
                         </nav>
                         <ThemeToggle/>
                     </div>
+                    <details key={pathname} className="group relative lg:hidden">
+                        <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+                                 aria-label="Toggle navigation menu">
+                            <FiMenu className="group-open:hidden" aria-hidden="true"/>
+                            <FiX className="hidden group-open:block" aria-hidden="true"/>
+                        </summary>
+                        <nav id="primary-navigation" aria-label="Main navigation"
+                             className="absolute right-0 top-full mt-3 flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+                            <Link to="/" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Home</Link>
+                            <Link to="/announcements" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Announcements</Link>
+                            <Link to="/attendance/scan" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Scan QR</Link>
+                            <Link to="/account" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">My profile</Link>
+                            <button onClick={logout} className="rounded-xl px-4 py-3 text-left font-medium text-slate-700 hover:bg-slate-50"
+                                    type="button">Logout</button>
+                            <div className="px-4 py-2"><ThemeToggle/></div>
+                        </nav>
+                    </details>
                 </div>
             </div>
-
-            <nav id="primary-navigation" aria-label="Main navigation"
-                 className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-1 border-b border-slate-200 bg-white p-3 shadow-lg md:hidden`}>
-                <Link to="/" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Home</Link>
-                <Link to="/announcements" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Announcements</Link>
-                <Link to="/attendance/scan" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">Scan QR</Link>
-                <Link to="/account" className="rounded-xl px-4 py-3 font-medium text-slate-700 hover:bg-slate-50">My profile</Link>
-                <button onClick={logout} className="rounded-xl px-4 py-3 text-left font-medium text-slate-700 hover:bg-slate-50"
-                        type="button">Logout</button>
-                <div className="px-4 py-2"><ThemeToggle/></div>
-            </nav>
         </header>
     );
 }

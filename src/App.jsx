@@ -22,6 +22,7 @@ import AttendanceScanPage from "./pages/AttendanceScanPage.jsx";
 import LeaderMemberCreatePage from "./pages/LeaderMemberCreatePage.jsx";
 import AccountSettingsPage from "./pages/AccountSettingsPage.jsx";
 import AttendanceQrScannerPage from "./pages/AttendanceQrScannerPage.jsx";
+import ScrollWorshipAccent from "./components/ScrollWorshipAccent.jsx";
 
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
             <BrowserRouter>
 
                 <NavBar/>
+                <ScrollWorshipAccent/>
 
                 <div className=''>
                     <UserProvider>

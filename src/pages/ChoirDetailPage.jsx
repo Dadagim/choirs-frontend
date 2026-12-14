@@ -125,7 +125,7 @@ function ChoirDetailPage() {
                     <p className="p-6 text-slate-600">No members are listed for this choir.</p>
                 ) : (
                     <>
-                        <div className="grid gap-3 p-4 md:hidden">
+                        <div className="grid gap-3 p-4 lg:hidden">
                             {members.map((member) => {
                                 const imageUrl = member.profile_pic
                                     ? new URL(member.profile_pic, apiBase).toString()
@@ -177,7 +177,7 @@ function ChoirDetailPage() {
                                 );
                             })}
                         </div>
-                        <div className="hidden overflow-x-auto md:block">
+                        <div className="hidden overflow-x-auto lg:block">
                             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
                             <thead className="bg-slate-50 text-xs uppercase text-slate-600">
                                 <tr>

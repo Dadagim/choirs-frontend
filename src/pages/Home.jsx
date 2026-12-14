@@ -7,38 +7,35 @@ import EmptyState from "../components/ui/EmptyState.jsx";
 
 function Home() {
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [choirs, setChoirs] = useState([]);
 
-    const fetchChoirs = async () => {
-        setLoading(true);
-        setError(null);
-
-        try {
-            const res = await api.get('api/choirs/');
-            const choirData = Array.isArray(res.data)
-                ? res.data
-                : res.data && typeof res.data === 'object'
-                    ? [res.data]
-                    : null;
-
-            if (choirData === null) {
-                throw new Error("Unexpected response from choir API");
-            }
-
-            setChoirs(choirData);
-            console.log("Data from API:", res.data);
-        } catch (err) {
-            console.error("API Error:", err);
-            setError(err.message || "Failed to fetch events");
-        } finally {
-            setLoading(false);
-        }
-    };
-
     useEffect(() => {
-        fetchChoirs();
+        let active = true;
+        api.get('api/choirs/')
+            .then((res) => {
+                const choirData = Array.isArray(res.data)
+                    ? res.data
+                    : res.data && typeof res.data === 'object'
+                        ? [res.data]
+                        : null;
+
+                if (choirData === null) {
+                    throw new Error("Unexpected response from choir API");
+                }
+
+                if (active) setChoirs(choirData);
+            })
+            .catch((err) => {
+                if (active) setError(err.message || "Failed to fetch choirs");
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+        return () => {
+            active = false;
+        };
     }, []);
 
 
